@@ -6,12 +6,13 @@ import type { NextConfig } from "next";
  * If you later move to a custom domain, set basePath to "" instead.
  */
 const repoName = "portfolio-site";
+const isVercel = process.env.VERCEL === "1";
 
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: `/${repoName}`,
-  assetPrefix: `/${repoName}/`,
+  basePath: isVercel ? undefined : `/${repoName}`,
+  assetPrefix: isVercel ? undefined : `/${repoName}/`,
   turbopack: {
     rules: {
       "*.css": {
