@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   basePath: isVercel ? undefined : `/${repoName}`,
   assetPrefix: isVercel ? undefined : `/${repoName}/`,
+  images: {
+    unoptimized: true,
+  },
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isVercel ? "" : `/${repoName}`,
+  },
   turbopack: {
     rules: {
       "*.css": {
